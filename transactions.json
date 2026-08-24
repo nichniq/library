@@ -2,6 +2,24 @@
   {
     "type": "purchased",
     "location": "brused_books",
+    "date": "August 23, 2026",
+    "books": [
+      "Nielsen's Fairy Tale Illustrations in Full Color",
+      "The Joy of Botanical Drawing",
+      "Wildlife Art",
+      "Paper Illuminated",
+      "The Art of Mulan",
+      "The Dark Range",
+      "Eyelids of Morning",
+      "Barns of California",
+      "The Islands and Ports of California"
+    ],
+    "cost": "72.49",
+    "note": "Didn't catalog a $3 children's book"
+  },
+  {
+    "type": "purchased",
+    "location": "brused_books",
     "date": "August 12, 2026",
     "books": [
       "97 Ways to Make a Baby Laugh",
