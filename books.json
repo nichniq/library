@@ -1,5 +1,73 @@
 [
   {
+    "title": "The Origami Handbook",
+    "subtitle": "The Classic Art of Paperfolding in Step-by-Step Contemporary Projects",
+    "isbn10": "0681323205",
+    "isbn13": "9780681323209"
+  },
+  {
+    "title": "The Penguin Book of Kites",
+    "isbn10": "0140041176",
+    "isbn13": "9780140041170"
+  },
+  {
+    "title": "Wainwright on the Pennine Way",
+    "isbn10": "0718124294",
+    "isbn13": "9780718124298"
+  },
+  {
+    "title": "Morocco",
+    "subtitle": "A Cultural Journey",
+    "isbn10": "1587592185",
+    "isbn13": "9781587592188"
+  },
+  {
+    "title": "Wild Color",
+    "subtitle": "The Complete Guide to Making and Using Natural Dyes",
+    "isbn10": "0823058794",
+    "isbn13": "9780823058792"
+  },
+  {
+    "title": "The Korean Vegan Cookbook",
+    "subtitle": "Reflections and Recipes from Omma's Kitchen",
+    "isbn10": "0593084276",
+    "isbn13": "9780593084274"
+  },
+  {
+    "title": "Pieometry",
+    "subtitle": "Modern Tart Art and Pie Design for the Eye and the Palate",
+    "isbn10": "0062911228",
+    "isbn13": "9780062911223"
+  },
+  {
+    "title": "Indian Artists at Work",
+    "isbn10": "0888941161",
+    "isbn13": "9780888941169"
+  },
+  {
+    "title": "Our National Monuments",
+    "subtitle": "America's Hidden Gems",
+    "isbn10": "173357607X",
+    "isbn13": "9781733576079"
+  },
+  {
+    "title": "China",
+    "subtitle": "An Intimate Look at the Past and Present",
+    "isbn10": "1608871509",
+    "isbn13": "9781608871506"
+  },
+  {
+    "title": "Desert Dreams",
+    "subtitle": "The Art and Life of Maynard Dixon",
+    "isbn10": "0879058269",
+    "isbn13": "9780879058265"
+  },
+  {
+    "title": "The Northmen",
+    "series": "The Emergence of Man",
+    "lccn": "74077815"
+  },
+  {
     "title": "Barns of California",
     "lccn": "74078099"
   },
@@ -4269,7 +4337,7 @@
     "title": "Light Screens",
     "subtitle": "The Leaded Glass of Frank Lloyd Wright",
     "isbn10": "0847823059",
-    "isbn13": "9780847823055)",
+    "isbn13": "9780847823055",
     "external": "https://www.goodreads.com/book/show/690476.Light_Screens"
   },
   {
@@ -9846,102 +9914,88 @@
   },
   {
     "title": "A Treasury of American Scrimshaw",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "subtitle": "A Collection of the Useful and Decorative",
+    "isbn10": "0670862347"
   },
   {
     "title": "Edible Landscaping",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "isbn13": "9781578051540"
   },
   {
     "title": "Color Choices",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "subtitle": "Making Color Sense out of Color Theory",
+    "isbn10": "0823006964"
   },
   {
     "title": "Folk Costumes of the World",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "isbn10": "030435029X"
   },
   {
     "title": "The Seven Mysteries of Life",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "isbn10": "0395263107"
+  },
+  {
+    "title": "Pencil Drawing for Fun",
+    "note": "A Fawcett Book 384"
   },
   {
     "title": "Ventriloquism",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "isbn10": "06792210253"
   },
   {
     "title": "The Group of Seven and Tom Thomson",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "isbn10": "1895565545"
   },
   {
     "title": "Art from Many Hands",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "isbn10": "0130472093"
   },
   {
     "title": "Islands",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "isbn10": "0716750171"
   },
   {
     "title": "American Realism",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "subtitle": "Twentieth-Century Drawings and Watercolors",
+    "isbn10": "0810918390"
   },
   {
     "title": "Wonders of the African World",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "isbn10": "0375402357"
   },
   {
     "title": "Connections",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "isbn10": "0070342504"
   },
   {
     "title": "Eric Sloane's Weather Book",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "isbn10": "0486443574"
   },
   {
     "title": "America's Painted Ladies",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "isbn10": "0525934405"
   },
   {
     "title": "Thread of Life",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "subtitle": "The Smithsonian Looks at Evolution",
+    "isbn10": "0895990105"
   },
   {
     "title": "Tribal Art",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "isbn10": "0756618843"
   },
   {
     "title": "Back Roads of California",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "lccn": "730141179",
+    "isbn10": "037605011X"
   },
   {
     "title": "The First Horsemen",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "series": "The Emergence of Man",
+    "lccn": "74080650"
   },
   {
     "title": "The Elements of Lettering",
-    "note": "TODO: Add book from September 19, 2025 purchase"
-  },
-  {
-    "title": "Light Screens (9780847823055)",
-    "note": "TODO: Add book from September 25, 2022 purchase"
-  },
-  {
-    "title": "The Centaur’s Smile",
-    "note": "TODO: Add book from August 15, 2022 purchase"
-  },
-  {
-    "title": "The Natural History Book",
-    "note": "TODO: Add book from August 15, 2022 purchase"
-  },
-  {
-    "title": "Merveilles d’Egypte",
-    "note": "TODO: Add book from August 12, 2022 purchase"
-  },
-  {
-    "title": "Textiiles",
-    "note": "TODO: Add book from January 18, 2020 purchase"
-  },
-  {
-    "title": "From Nudity to Raiment",
-    "note": "TODO: Add book from unknown date purchase"
+    "note": "No identifier numbers; 2nd edition, by Benson and Carey, McGraw–Hill Book Company, 1950"
   }
 ]
