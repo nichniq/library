@@ -1,5 +1,16 @@
 [
   {
+    "title": "Oregon Waterfalls",
+    "isbn10": "0764371223",
+    "isbn13": "9780764371226"
+  },
+  {
+    "title": "Washington Rocks!",
+    "subtitle": "A Guide to Geologic Sites in the Evergreen State",
+    "isbn10": "087842654X",
+    "isbn13": "9780878426546"
+  },
+  {
     "title": "The Origami Handbook",
     "subtitle": "The Classic Art of Paperfolding in Step-by-Step Contemporary Projects",
     "isbn10": "0681323205",
@@ -9910,7 +9921,7 @@
   },
   {
     "title": "Pruning Simplified",
-    "note": "TODO: Add book from September 19, 2025 purchase"
+    "isbn10": "0878572481"
   },
   {
     "title": "A Treasury of American Scrimshaw",

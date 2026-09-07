@@ -1,6 +1,37 @@
 [
   {
     "type": "purchased",
+    "location": "bookpeople",
+    "date": "September 7, 2026",
+    "books": [
+      "Oregon Waterfalls",
+      "Washington Rocks!"
+    ],
+    "cost": "$61.20"
+  },
+  {
+    "type": "purchased",
+    "location": "brused_books",
+    "date": "September 3, 2026",
+    "books": [
+      "The Origami Handbook",
+      "The Penguin Book of Kites",
+      "Wainwright on the Pennine Way",
+      "Morocco",
+      "Wild Color",
+      "The Korean Vegan Cookbook",
+      "Pieometry",
+      "Indian Artists at Work",
+      "Our National Monuments",
+      "China",
+      "Desert Dreams",
+      "The Northmen"
+    ],
+    "cost": "$159.60",
+    "note": "$22 worth of uncatalogued children's books"
+  },
+  {
+    "type": "purchased",
     "location": "brused_books",
     "date": "August 23, 2026",
     "books": [
@@ -14,7 +45,7 @@
       "Barns of California",
       "The Islands and Ports of California"
     ],
-    "cost": "72.49",
+    "cost": "$72.49",
     "note": "Didn't catalog a $3 children's book"
   },
   {
