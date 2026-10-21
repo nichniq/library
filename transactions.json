@@ -1,6 +1,68 @@
 [
   {
     "type": "purchased",
+    "location": "online",
+    "date": "October 2, 2026",
+    "books": [
+      "The Fantastic Gustave Doré"
+    ],
+    "cost": "$40.19",
+    "note": "Bought after seeing it feature on a video about Doré; got from Amazon because it was $37 new (instead of $65)"
+  },
+  {
+    "type": "purchased",
+    "location": "brused_books",
+    "date": "October 2, 2026",
+    "books": [
+      "A Shelter Sketchbook",
+      "More Cee Dub's Dutch Oven and Other Camp Cookin'"
+    ],
+    "cost": "$16.23",
+    "note": "Plus $3 kids book not cataloged"
+  },
+  {
+    "type": "purchased",
+    "location": "happys_marketplace",
+    "date": "September 28, 2026",
+    "books": [
+      "The Clover and the Bee",
+      "America's Fascinating Indian Heritage",
+      "Family Word Finder"
+    ],
+    "note": "Bee $7, Heritage $15, Word $9.50"
+  },
+  {
+    "type": "purchased",
+    "location": "brused_books",
+    "date": "September 24, 2026",
+    "books": [
+      "Drawing Problems and Solutions",
+      "The Eye of the Artist",
+      "The Art & Science of Drawing",
+      "The Awakened Eye",
+      "The Scarecrow Book",
+      "A Year in the Fields",
+      "Rural by Design",
+      "The Art of Written Forms",
+      "Heritage Barns of Washington State",
+      "The Zen of Seeing",
+      "Chief Seattle"
+    ],
+    "cost": "$78.99"
+  },
+  {
+    "type": "purchased",
+    "location": "online",
+    "date": "September 16, 2026",
+    "books": [
+      "Charles Matton",
+      "Ohterworldly"
+    ],
+    "cost": "$40.64",
+    "note": "From AbeBooks: Charles Matton ($18) and Otherwoldly ($6.98). Was doing research on diorama and found Matton's name"
+  },
+  {
+    "type": "purchased",
     "location": "bookpeople",
     "date": "September 7, 2026",
     "books": [
@@ -718,7 +780,7 @@
       "The Elements of Lettering",
       "Pencil Drawing for Fun"
     ],
-    "cost": "Actually two transactions: $68.25 + $17.00; also included LPs and children's books"
+    "cost": "Actually two transactions: $68.25 + $17.00; also included LPs and children's books. $68.25 = 13 adult hard @ $2.5, 6 adult soft @ $1.5, 1 adult paper @ $0.75, 4 children hard @ $1, combined AV $7, membership $15"
   },
   {
     "type": "purchased",

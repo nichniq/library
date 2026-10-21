@@ -1,5 +1,107 @@
 [
   {
+    "title": "The Fantastic Gustave Doré",
+    "isbn13": "9783791379630"
+  },
+  {
+    "title": "Charles Matton",
+    "subtitle": "Within These Walls",
+    "isbn10": "0967582644",
+    "isbn13": "9780967582641"
+  },
+  {
+    "title": "Otherworldly",
+    "subtitle": "Optical Delusions and Small Realities",
+    "isbn10": "0983298319",
+    "isbn13": "9780983298311"
+  },
+  {
+    "title": "The Clover and the Bee",
+    "subtitle": "A Book of Pollination",
+    "isbn10": "0690046774",
+    "isbn13": "9780690046779"
+  },
+  {
+    "title": "America's Fascinating Indian Heritage",
+    "subtitle": "The First Americans: Their Customs, Art, History, and How They Lived",
+    "isbn10": "0895773724",
+    "isbn13": "9780895773722"
+  },
+  {
+    "title": "Family Word Finder",
+    "subtitle": "A New Thesaurus of Synonyms and Antonyms in Dictionary Form",
+    "lccn": "75018006"
+  },
+  {
+    "title": "A Shelter Sketchbook",
+    "subtitle": "Timeless Building Solutions",
+    "isbn10": "1890132020",
+    "isbn13": "9781890132026"
+  },
+  {
+    "title": "More Cee Dub's Dutch Oven and Other Camp Cookin'",
+    "isbn10": "0967264723",
+    "isbn13": "9780967264721"
+  },
+  {
+    "title": "Drawing Problems and Solutions",
+    "isbn10": "0715314955",
+    "isbn13": "9780715314951"
+  },
+  {
+    "title": "The Eye of the Artist",
+    "isbn10": "0891340343",
+    "isbn13": "9780891340348"
+  },
+  {
+    "title": "The Art & Science of Drawing",
+    "subtitle": "Learn to Observe, Analyze, and Draw Any Subject",
+    "isbn10": "1681987759",
+    "isbn13": "9781681987750"
+  },
+  {
+    "title": "The Awakened Eye",
+    "subtitle": "A Companion Volume to The Zen of Seeing",
+    "isbn10": "0394740211",
+    "isbn13": "9780394740218"
+  },
+  {
+    "title": "The Scarecrow Book",
+    "isbn10": "0517538628",
+    "isbn13": "9780517538623"
+  },
+  {
+    "title": "A Year in the Fields",
+    "subtitle": "The State of the Washington Farmer",
+    "isbn10": "1597258253",
+    "isbn13": "9781597258258"
+  },
+  {
+    "title": "Rural by Design",
+    "subtitle": "Maintaining Small Town Character",
+    "isbn10": "0918286867",
+    "isbn13": "9780918286864"
+  },
+  {
+    "title": "The Art of Written Forms",
+    "subtitle": "The Theory and Practice of Calligraphy",
+    "lccn": "68021782"
+  },
+  {
+    "title": "The Zen of Seeing",
+    "subtitle": "Seeing/Drawing as Meditation",
+    "note": "Vintage Books edition"
+  },
+  {
+    "title": "Heritage Barns of Washington State",
+    "subtitle": "Heritage Barn Advisory Committee Report, 2010"
+  },
+  {
+    "title": "Chief Seattle",
+    "publisher": "Sasquatch Books",
+    "note": "Accordion style book"
+  },
+  {
     "title": "Oregon Waterfalls",
     "isbn10": "0764371223",
     "isbn13": "9780764371226"

@@ -1,5 +1,12 @@
 [
   {
+    "id": "happys_marketplace",
+    "name": "Happys Marketplace",
+    "address": "704 Main Ave, St Maries, ID 83861",
+    "type": "thrift_store",
+    "note": "Huge thrift/consignment store that included a ton of books"
+  },
+  {
     "id": "apparition_books",
     "name": "Apparition Books",
     "address": "814 S 3rd St, Renton, WA 98057",
