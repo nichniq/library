@@ -1,6 +1,17 @@
 [
   {
     "type": "purchased",
+    "location": "friends_of_moscow",
+    "date": "November 7, 2026",
+    "books": [
+      "100 Hikes in the Inland Northwest",
+      "Bells and Their Music"
+    ],
+    "cost": "$10.00",
+    "note": "From the 1912 Center room. Included some children's books"
+  },
+  {
+    "type": "purchased",
     "location": "brused_books",
     "date": "November 5, 2026",
     "books": [
