@@ -1,5 +1,59 @@
 [
   {
+    "title": "Origami",
+    "isbn10": "4586540214",
+    "isbn13": "9784586540211"
+  },
+  {
+    "title": "Wetland, Woodland, Wildland",
+    "subtitle": "A Guide to the Natural Communities of Vermont",
+    "isbn10": "097725173X",
+    "isbn13": "9780977251735"
+  },
+  {
+    "title": "The Way We Ate",
+    "subtitle": "Pacific Northwest Cooking, 1843–1900",
+    "isbn10": "0874221374",
+    "isbn13": "9780874221374"
+  },
+  {
+    "title": "Enduring Harvests",
+    "subtitle": "Native American Foods and Festivals for Every Season",
+    "isbn10": "1564407373",
+    "isbn13": "9781564407375"
+  },
+  {
+    "title": "Pop-up Design and Paper Mechanics",
+    "subtitle": "How to Make Folding Paper Sculpture",
+    "isbn10": "1861086857",
+    "isbn13": "9781861086853"
+  },
+  {
+    "title": "The Four Seasons of Mary Azarian",
+    "isbn10": "1567922740",
+    "isbn13": "9781567922745"
+  },
+  {
+    "title": "Atlas of Yellowstone",
+    "isbn10": "0520271556",
+    "isbn13": "9780520271555"
+  },
+  {
+    "title": "Gem",
+    "subtitle": "The Definitive Visual Guide",
+    "isbn10": "1465453563",
+    "isbn13": "9781465453563"
+  },
+  {
+    "title": "Where Rolls the Oregon",
+    "isbn10": "0936376031",
+    "isbn13": "9780936376035"
+  },
+  {
+    "title": "Maps, Mirros & Mechanics",
+    "lccn": "73085528"
+  },
+  {
     "title": "The Fantastic Gustave Doré",
     "isbn13": "9783791379630"
   },

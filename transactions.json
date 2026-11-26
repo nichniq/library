@@ -1,6 +1,25 @@
 [
   {
     "type": "purchased",
+    "location": "brused_books",
+    "date": "November 5, 2026",
+    "books": [
+      "Origami",
+      "Wetland, Woodland, Wildland",
+      "The Way We Ate",
+      "Enduring Harvests",
+      "Pop-up Design and Paper Mechanics",
+      "The Four Seasons of Mary Azarian",
+      "Atlas of Yellowstone",
+      "Gem",
+      "Where Rolls the Oregon",
+      "Maps, Mirros & Mechanics"
+    ],
+    "cost": "$110.36",
+    "note": "The Way We Ate: I had recently checked this out from Neill Public Library and then saw it on Sally's employee picks shelf. This purchase probably included some kids books too"
+  },
+  {
+    "type": "purchased",
     "location": "online",
     "date": "October 2, 2026",
     "books": [
