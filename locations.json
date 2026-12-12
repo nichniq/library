@@ -1,5 +1,17 @@
 [
   {
+    "id": "eastons",
+    "name": "Easton's Books",
+    "address": "701 S 1st St, Mount Vernon, WA 98273",
+    "type": "bookstore"
+  },
+  {
+    "id": "green_bean_books",
+    "name": "Green Bean Books",
+    "address": "1600 NE Alberta St, Portland, OR 97211",
+    "type": "bookstore"
+  },
+  {
     "id": "happys_marketplace",
     "name": "Happys Marketplace",
     "address": "704 Main Ave, St Maries, ID 83861",

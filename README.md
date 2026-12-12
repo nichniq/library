@@ -32,9 +32,13 @@ catalog page. No build step, no `/data` directory.
   `lccn`, `series`, `note`, `disambiguation`, `language`, `external`.
 - **`transactions.json`** — array of acquisition events. Each has a `type`
   (`purchased`, `given`, `ordered`, `found`, `gifted`, `inherited`, `won`,
-  `gave`, `stolen`), a `date`, an array of `books` (referenced by title or
-  by disambiguation), and optionally `location`, `cost`, `note`, `giver`,
-  `receiver`.
+  `gave`, `stolen`), a `date`, an array of `books`, and optionally
+  `location`, `cost`, `note`, `giver`, `receiver`. Each `books[]` entry is
+  an object: `{ "title": "…" }`, or `{ "disambiguation": "…" }` for a book
+  whose title is shared. An entry may also carry its own `cost` (the listed
+  price, before tax; the transaction's `cost` is the total paid) and `note`
+  (about that book rather than the whole transaction). Per-book cost and
+  note are recorded but not yet displayed.
 - **`locations.json`** — array of places. Each has an `id` (the join key),
   `name`, optional `address`, `type`, `note`.
 
@@ -46,9 +50,10 @@ uniquely identifies it works — e.g. `"Architecture (lccn 62015928)"` or
 `"The Book of Ceremonial Magic (1961 edition)"`).
 
 Transactions reference such books **by their disambiguation** rather than
-by their title. A book without a `disambiguation` is referenced by plain
-title. The catalog uses this rule when joining — it looks up each book by
-`disambiguation || title` against the transaction's `books[]` entries.
+by their title, as `{ "disambiguation": "…" }`. A book without a
+`disambiguation` is referenced as `{ "title": "…" }`. The catalog uses this
+rule when joining — it matches each book's `disambiguation || title`
+against each `books[]` entry's `disambiguation || title`.
 
 ## Stats
 
@@ -121,8 +126,9 @@ copy the three JSON snippets into the right files. Commit and push.
 The manual way:
 
 1. Append a book entry to `books.json`.
-2. Append a transaction to `transactions.json` referencing the book by
-   `disambiguation` if it has one, otherwise by title.
+2. Append a transaction to `transactions.json` referencing the book as
+   `{ "disambiguation": "…" }` if it has one, otherwise `{ "title": "…" }`
+   (optionally with `cost` and `note`).
 3. If acquired somewhere new, append the place to `locations.json`.
 4. Commit and push.
 

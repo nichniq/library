@@ -43,9 +43,12 @@ const index_locations = (locations) =>
 // otherwise by `title`. We use a single canonical key for the join.
 const book_ref = (book) => book.disambiguation || book.title;
 
+// A transaction's `books[]` entries are objects: `{ title }` or
+// `{ disambiguation }`, optionally with per-book `cost` and `note`.
+// This gives the same join key as `book_ref()` for the matching book.
+const entry_ref = (entry) => entry?.disambiguation || entry?.title || null;
+
 // One transaction can reference many books; we flip it into a per-ref lookup.
-// The ref string can be a plain title or a disambiguation. Both match the
-// `book_ref()` of the corresponding book.
 const transactions_by_ref = (transactions, locations_by_id) => {
   const map = new Map();
   for (const txn of transactions) {
@@ -54,8 +57,9 @@ const transactions_by_ref = (transactions, locations_by_id) => {
       location_resolved: txn.location ? locations_by_id.get(txn.location) : null,
       sort_date: parse_date(txn.date),
     };
-    for (const ref of txn.books ?? []) {
-      if (typeof ref !== "string") continue;
+    for (const entry of txn.books ?? []) {
+      const ref = entry_ref(entry);
+      if (!ref) continue;
       if (!map.has(ref)) map.set(ref, []);
       map.get(ref).push(enriched);
     }

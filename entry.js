@@ -213,6 +213,7 @@ const record_from_lookup = (query, lookup, existing_index) => {
     language: filled.language,
     disambiguation: "",
     note: "",
+    cost: "",
     // Flags
     duplicate_isbn: !!existing_by_isbn,
     title_collision: same_title.length > 0,
@@ -234,9 +235,15 @@ const book_record_to_json = (record) => {
   return out;
 };
 
-// How a book is referenced in a transaction: by disambiguation if set,
-// otherwise by title.
-const book_reference = (record) => record.disambiguation || record.title;
+// How a book is referenced in a transaction: `{ disambiguation }` if set,
+// otherwise `{ title }`, plus the per-book listed `cost` (pre-tax) if given.
+const book_reference = (record) => {
+  const out = record.disambiguation
+    ? { disambiguation: record.disambiguation }
+    : { title: record.title };
+  if (record.cost) out.cost = record.cost;
+  return out;
+};
 
 
 // ---- Transaction → JSON ----------------------------------------------------
@@ -425,6 +432,16 @@ const render_book_card = (book, index, state, on_change) => {
               },
             }, `Use suggested`)
           : null,
+      ),
+      el("div", {},
+        el("label", { for: `c-${index}` }, "Listed cost (optional, pre-tax)"),
+        el("input", {
+          id: `c-${index}`,
+          type: "text",
+          placeholder: "$12.00",
+          value: book.cost ?? "",
+          oninput: (e) => update("cost", e.target.value),
+        }),
       ),
       el("div", { class: "full" },
         el("label", { for: `n-${index}` }, "Note (optional)"),
