@@ -98,30 +98,44 @@ All filter and view state is mirrored to `location.hash`, so URLs like
 
 ## The entry tool
 
-`entry.html` is a helper for adding new transactions:
+`entry.html` is a helper for adding new transactions. Its sections, top
+to bottom:
 
-1. Paste ISBNs (10 or 13, any separator).
-2. Click **Look up** — results show as editable cards. ISBN-10/13 are
-   auto-cross-filled. Duplicates and title collisions are flagged with
-   suggested disambiguation strings.
-3. Fill in transaction details: type, date, cost, location, note. The
-   location picker searches your existing `locations.json`; pick **+ Add
-   new location…** to expand an inline form for first-time places.
-4. The three output panes (books / transaction / new location) update live.
-   Copy each into the matching JSON file.
+0. **Google Books API key**: optional (see below).
+1. **Transaction**: type, date, cost, location, note. The location picker
+   searches your existing `locations.json`; pick **+ Add new location…** to
+   expand an inline form for first-time places.
+2. **Books**: add one book at a time. Type an ISBN, LCCN or title into the
+   **Add book** box, optionally set its listed cost and new/used provenance,
+   then press **Add by ISBN**, **Add by LCCN** or **Add by Title** (Enter
+   adds by ISBN).
+   - ISBNs are looked up through Google Books and Open Library, and ISBN-10/13
+     are cross-filled. LCCNs are normalized (`76-77762` → `76077762`) and
+     looked up through Open Library. Titles are added as typed.
+   - If a lookup finds nothing, the book is still added with its ID, cost and
+     provenance. Type the title in, because a book without a title is left
+     out of the JSON.
+   - The identifier and cost clear after each add; the provenance stays
+     picked for the next book.
+   - Cards show newest first and stay editable. Duplicates (by ISBN or LCCN)
+     and title collisions are flagged, with a suggested disambiguation.
+3. **JSON to append**: the output panes (books / transaction / new location)
+   update live. The transaction shows right away, with `"books": []` until
+   you add a book, and lists books in the order you added them. Copy each
+   into the matching JSON file.
 
 ### Optional Google Books API key
 
 The tool works anonymously, but Google's rate limits per IP are tight. If
 you hit them, get a free key from
 [Google Cloud Console](https://console.cloud.google.com/apis/credentials)
-(enable the Books API first), then paste it into the **Advanced** section
-on the entry page. It's stored in your browser's `localStorage` (this
+(enable the Books API first), then paste it into section **0** at the top
+of the entry page. It's stored in your browser's `localStorage` (this
 origin only — other sites can't read it).
 
 ## Maintenance
 
-The easy way: open `entry.html`, paste ISBNs, fill in the transaction,
+The easy way: open `entry.html`, fill in the transaction, add its books,
 copy the three JSON snippets into the right files. Commit and push.
 
 The manual way:

@@ -1,9 +1,10 @@
 // =============================================================================
-// New Entry — ISBN lookup → editable book records → transaction → JSON outputs
+// New Entry — transaction form + books added one at a time (by ISBN, LCCN or
+// title, with listed cost and provenance) → JSON outputs
 //
 // Architecture mirrors catalog.js:
 //   - Pure data transformations where possible.
-//   - State is held in a single `state` object; `rerender_outputs()` is a
+//   - State is held in a single `state` object; `render_outputs()` is a
 //     pure projection of state into the three readonly textareas.
 //   - Mutations are confined to event handlers.
 // =============================================================================
@@ -11,6 +12,7 @@
 import {
   isbn10_to_13,
   isbn13_to_10,
+  normalize_lccn,
   parse_isbns,
 } from "./isbn.js";
 
@@ -29,11 +31,13 @@ const load_existing = async () => {
   return { books, locations };
 };
 
-// Index existing books by ISBN-13 and by title for fast lookup.
+// Index existing books by ISBN-13, LCCN and title for fast lookup.
 const index_books = (books) => {
   const by_isbn13 = new Map();
+  const by_lccn = new Map();
   const by_title = new Map();
   for (const b of books) {
+    if (b.lccn) by_lccn.set(b.lccn, b);
     if (b.isbn13) by_isbn13.set(b.isbn13, b);
     if (b.isbn10) by_isbn13.set(isbn10_to_13(b.isbn10) ?? "", b);
     if (b.title) {
@@ -41,7 +45,7 @@ const index_books = (books) => {
       by_title.get(b.title).push(b);
     }
   }
-  return { by_isbn13, by_title };
+  return { by_isbn13, by_lccn, by_title };
 };
 
 
@@ -96,13 +100,15 @@ const lookup_google = async (isbn, key) => {
   };
 };
 
-const lookup_openlibrary = async (isbn) => {
+// `bibkey` is "ISBN:…" or "LCCN:…" (values are already normalized, so they
+// need no escaping).
+const lookup_openlibrary = async (bibkey) => {
   const r = await fetch(
-    `https://openlibrary.org/api/books?bibkeys=ISBN:${isbn}&format=json&jscmd=data`,
+    `https://openlibrary.org/api/books?bibkeys=${bibkey}&format=json&jscmd=data`,
   );
   if (!r.ok) throw new Error(`Open Library ${r.status}`);
   const data = await r.json();
-  const rec = data[`ISBN:${isbn}`];
+  const rec = data[bibkey];
   if (!rec) return null;
   const ids = rec.identifiers ?? {};
   return {
@@ -110,17 +116,29 @@ const lookup_openlibrary = async (isbn) => {
     subtitle: rec.subtitle ?? null,
     isbn10: ids.isbn_10?.[0] ?? null,
     isbn13: ids.isbn_13?.[0] ?? null,
+    lccn: ids.lccn?.[0] ?? null,
     language: null,
     source: "openlibrary",
   };
+};
+
+// LCCNs can only be looked up through Open Library (Google Books has no LCCN
+// search, and loc.gov doesn't allow requests from a browser page).
+const lookup_lccn = async (lccn) => {
+  try {
+    const result = await lookup_openlibrary(`LCCN:${lccn}`);
+    return result ?? { not_found: true, errors: [] };
+  } catch (e) {
+    return { not_found: true, errors: [e.message] };
+  }
 };
 
 // Try Google first if we have a key, otherwise Open Library first
 // (Google works without a key but limits are tight per-IP).
 const lookup_with_fallback = async (isbn, key) => {
   const providers = key
-    ? [() => lookup_google(isbn, key), () => lookup_openlibrary(isbn)]
-    : [() => lookup_openlibrary(isbn), () => lookup_google(isbn, null)];
+    ? [() => lookup_google(isbn, key), () => lookup_openlibrary(`ISBN:${isbn}`)]
+    : [() => lookup_openlibrary(`ISBN:${isbn}`), () => lookup_google(isbn, null)];
 
   const errors = [];
   for (const provider of providers) {
@@ -147,7 +165,8 @@ const backfill_isbns = (record, query) => {
 
 // ---- State -----------------------------------------------------------------
 //
-// `state.books` is the array of editable book records derived from lookups.
+// `state.books` is the array of editable book records, in the order added
+//    (the page shows them newest first; the JSON keeps this order).
 // `state.txn` holds the transaction form values.
 // `state.new_location` holds the inline new-location form values, used iff
 //    `state.txn.location_id === "__new__"`.
@@ -163,9 +182,6 @@ const TXN_TYPES = [
   ["gave", "Gave (away)"],
   ["stolen", "Stolen"],
 ];
-
-// Values for a book entry's `provenance` in a transaction.
-const PROVENANCES = ["new", "used"];
 
 const new_state = () => ({
   books: [],
@@ -197,32 +213,70 @@ const today_string = () => {
 // ---- Book record helpers ---------------------------------------------------
 //
 // A "book record" in state is an editable object with the same fields we'd
-// output to books.json plus a `query` (the user's input) and any flags
-// for the UI (duplicate, disambiguation_needed, error).
+// output to books.json, plus the per-book transaction fields (`cost`,
+// `provenance`) and UI bookkeeping: a stable `uid`, how it was added
+// (`added_by` + `query`), and lookup state (`pending`, `not_found`).
 
-const record_from_lookup = (query, lookup, existing_index) => {
+const PROVENANCES = ["new", "used"];
+
+let next_uid = 1;
+
+const new_record = (fields) => ({
+  uid: next_uid++,
+  added_by: "title", // "isbn" | "lccn" | "title"
+  query: "",
+  title: "",
+  subtitle: "",
+  isbn10: null,
+  isbn13: null,
+  lccn: null,
+  language: null,
+  disambiguation: "",
+  note: "",
+  cost: "",
+  provenance: "",
+  source: null,
+  pending: false,
+  not_found: false,
+  lookup_errors: [],
+  ...fields,
+});
+
+// Merge a lookup result into a pending record (mutates it).
+const apply_lookup = (record, lookup) => {
+  record.pending = false;
   if (lookup.not_found) {
-    return { query, error: lookup.errors?.join("; ") || "Not found" };
+    record.not_found = true;
+    record.lookup_errors = lookup.errors ?? [];
+    return;
   }
-  const filled = backfill_isbns(lookup, query);
-  const existing_by_isbn = filled.isbn13 && existing_index.by_isbn13.get(filled.isbn13);
-  const same_title = existing_index.by_title.get(filled.title) ?? [];
+  record.title = lookup.title ?? "";
+  record.subtitle = lookup.subtitle ?? "";
+  record.language = lookup.language;
+  record.source = lookup.source;
+  record.isbn10 = lookup.isbn10 ?? record.isbn10;
+  record.isbn13 = lookup.isbn13 ?? record.isbn13;
+  if (record.added_by === "isbn") Object.assign(record, backfill_isbns(record, record.query));
+  if (record.added_by === "lccn") record.lccn = lookup.lccn ?? record.lccn;
+};
+
+// Flags shown on a card, computed from its current fields.
+const record_flags = (record, existing_index) => {
+  const isbn13 = record.isbn13 || isbn10_to_13(record.isbn10);
+  const existing =
+    (isbn13 && existing_index.by_isbn13.get(isbn13)) ||
+    (record.lccn && existing_index.by_lccn.get(record.lccn)) ||
+    null;
+  const duplicate = !!existing;
+  // A book that's already in books.json shouldn't collide with itself.
+  const same_title = existing_index.by_title.get(record.title) ?? [];
+  const title_collision = same_title.some((b) => b !== existing);
+  const id_hint = record.isbn13 || (record.lccn ? `lccn ${record.lccn}` : "");
   return {
-    query,
-    title: filled.title,
-    subtitle: filled.subtitle,
-    isbn10: filled.isbn10,
-    isbn13: filled.isbn13,
-    language: filled.language,
-    disambiguation: "",
-    note: "",
-    cost: "",
-    provenance: "",
-    // Flags
-    duplicate_isbn: !!existing_by_isbn,
-    title_collision: same_title.length > 0,
-    suggested_disambiguation: same_title.length > 0
-      ? `${filled.title} (${filled.isbn13})`
+    duplicate,
+    title_collision,
+    suggested_disambiguation: title_collision && id_hint
+      ? `${record.title} (${id_hint})`
       : "",
   };
 };
@@ -233,6 +287,7 @@ const book_record_to_json = (record) => {
   if (record.subtitle) out.subtitle = record.subtitle;
   if (record.isbn10) out.isbn10 = record.isbn10;
   if (record.isbn13) out.isbn13 = record.isbn13;
+  if (record.lccn) out.lccn = record.lccn;
   if (record.language && record.language !== "en") out.language = record.language;
   if (record.disambiguation) out.disambiguation = record.disambiguation;
   if (record.note) out.note = record.note;
@@ -253,11 +308,12 @@ const book_reference = (record) => {
 
 // ---- Transaction → JSON ----------------------------------------------------
 
+// A book goes into the JSON once its lookup is done and it has a title.
+const is_ready = (record) => !record.pending && !!record.title;
+
 const txn_to_json = (state) => {
   const { txn, books, new_location } = state;
-  const book_refs = books
-    .filter((b) => !b.error && b.title)
-    .map(book_reference);
+  const book_refs = books.filter(is_ready).map(book_reference);
 
   const out = { type: txn.type };
 
@@ -312,184 +368,194 @@ const el = (tag, attrs = {}, ...children) => {
 };
 
 
-// ---- Rendering: book cards -------------------------------------------------
+// ---- Rendering: provenance picker ------------------------------------------
+//
+// new/used radios plus a ✕ that clears the choice (shown only when one is
+// picked). Used on each card and in the Add book box.
 
-const render_books = (state, on_change) => {
-  const list = $("#results");
-  list.replaceChildren(
-    ...state.books.map((book, index) =>
-      render_book_card(book, index, state, on_change),
+const provenance_controls = (name, value, on_pick) => [
+  ...PROVENANCES.map((option) =>
+    el("label", { class: "inline" },
+      el("input", {
+        type: "radio",
+        name,
+        value: option,
+        checked: value === option,
+        onchange: () => on_pick(option),
+      }),
+      option,
     ),
+  ),
+  value
+    ? el("button", {
+        class: "clear",
+        type: "button",
+        title: "Clear provenance",
+        "aria-label": "Clear provenance",
+        onclick: () => on_pick(""),
+      }, "✕")
+    : null,
+];
+
+
+// ---- Rendering: book cards -------------------------------------------------
+//
+// Cards are drawn newest first. Each is keyed by the record's `uid` (not its
+// position), so one card can be redrawn in place when its lookup finishes
+// without disturbing typing in the others.
+
+const render_books = (ctx) => {
+  $("#results").replaceChildren(
+    ...[...ctx.state.books].reverse().map((book) => render_book_card(book, ctx)),
   );
-  $("#results-section").hidden = state.books.length === 0;
-  $("#txn-section").hidden = state.books.length === 0;
-  $("#output-section").hidden = state.books.length === 0;
 };
 
-const render_book_card = (book, index, state, on_change) => {
-  if (book.error) {
-    return el("li", { class: "card error" },
+const refresh_book_card = (book, ctx) => {
+  $(`#results > li[data-uid="${book.uid}"]`)?.replaceWith(render_book_card(book, ctx));
+};
+
+const card_label = (book) => {
+  const how = {
+    isbn: `ISBN: ${book.query}`,
+    lccn: `LCCN: ${book.query}`,
+    title: "Added by title",
+  }[book.added_by];
+  return book.source ? `${how} · ${book.source}` : how;
+};
+
+const remove_button = (book, ctx) =>
+  el("button", {
+    class: "remove",
+    type: "button",
+    onclick: () => {
+      const i = ctx.state.books.findIndex((b) => b.uid === book.uid);
+      if (i !== -1) ctx.state.books.splice(i, 1);
+      ctx.on_change();
+    },
+  }, "Remove ✕");
+
+// The hint lines under a card's header. Redrawn on every edit so they track
+// the title and IDs as you type.
+const card_hints = (book, ctx) => {
+  const flags = record_flags(book, ctx.existing_index);
+  const hints = [];
+  if (!book.title) {
+    const why = book.not_found
+      ? `No record found${book.lookup_errors.length ? ` (${book.lookup_errors.join("; ")})` : ""}. `
+      : "";
+    hints.push(el("p", { class: "disambig-hint warn" },
+      `${why}Enter the title — this book is left out of the JSON until it has one.`));
+  }
+  const notes = [];
+  if (flags.duplicate) notes.push("Already in books.json (matching ISBN or LCCN)");
+  if (flags.title_collision && !book.disambiguation) {
+    notes.push("Title collides with existing book(s) — consider disambiguation");
+  }
+  if (notes.length) hints.push(el("p", { class: "disambig-hint" }, notes.join(" · ")));
+  return hints;
+};
+
+const render_book_card = (book, ctx) => {
+  const id = (prefix) => `${prefix}-${book.uid}`;
+
+  if (book.pending) {
+    return el("li", { class: "card pending", "data-uid": book.uid },
       el("header", {},
-        el("span", { class: "query" }, `ISBN: ${book.query}`),
-        el("button", {
-          class: "remove",
-          type: "button",
-          onclick: () => {
-            state.books.splice(index, 1);
-            on_change();
-          },
-        }, "Remove ✕"),
+        el("span", { class: "query" }, card_label(book)),
+        remove_button(book, ctx),
       ),
-      el("p", { class: "err-msg" }, `— ${book.error} —`),
+      el("p", { class: "pending-msg" }, "Looking up…"),
     );
   }
 
+  const hints_box = el("div", { class: "hints" }, card_hints(book, ctx));
+  const needs_title = () => book.not_found && !book.title;
+  let card = null;
   const update = (field, value) => {
     book[field] = value;
-    on_change({ skip_book_render: true });
+    hints_box.replaceChildren(...card_hints(book, ctx));
+    card.classList.toggle("not-found", needs_title());
+    ctx.on_change({ skip_book_render: true });
   };
+  const text_field = (prefix, label, field, attrs = {}) =>
+    el("div", { class: attrs.full ? "full" : "" },
+      el("label", { for: id(prefix) }, label),
+      el("input", {
+        id: id(prefix),
+        type: "text",
+        class: attrs.serif ? "serif" : null,
+        placeholder: attrs.placeholder ?? null,
+        value: book[field] ?? "",
+        oninput: (e) => update(field, e.target.value),
+      }),
+    );
 
-  const flags = [];
-  if (book.duplicate_isbn) flags.push("Already in books.json (matching ISBN)");
-  if (book.title_collision && !book.disambiguation) {
-    flags.push("Title collides with existing book(s) — consider disambiguation");
-  }
+  const flags = record_flags(book, ctx.existing_index);
 
-  return el("li", { class: "card" },
+  card = el("li", {
+    class: `card${needs_title() ? " not-found" : ""}`,
+    "data-uid": book.uid,
+  },
     el("header", {},
-      el("span", { class: "query" },
-        `ISBN: ${book.query}${book.source ? ` · ${book.source}` : ""}`,
-      ),
-      el("button", {
-        class: "remove",
-        type: "button",
-        onclick: () => {
-          state.books.splice(index, 1);
-          on_change();
-        },
-      }, "Remove ✕"),
+      el("span", { class: "query" }, card_label(book)),
+      remove_button(book, ctx),
     ),
-
-    flags.length
-      ? el("p", { class: "disambig-hint" }, flags.join(" · "))
-      : null,
+    hints_box,
 
     el("div", { class: "field-grid" },
-      el("div", { class: "full" },
-        el("label", { for: `t-${index}` }, "Title"),
-        el("input", {
-          id: `t-${index}`,
-          type: "text",
-          class: "serif",
-          value: book.title ?? "",
-          oninput: (e) => update("title", e.target.value),
-        }),
-      ),
-      el("div", { class: "full" },
-        el("label", { for: `s-${index}` }, "Subtitle"),
-        el("input", {
-          id: `s-${index}`,
-          type: "text",
-          class: "serif",
-          value: book.subtitle ?? "",
-          oninput: (e) => update("subtitle", e.target.value),
-        }),
-      ),
+      text_field("t", "Title", "title", { full: true, serif: true }),
+      text_field("s", "Subtitle", "subtitle", { full: true, serif: true }),
+      text_field("i13", "ISBN-13", "isbn13"),
+      text_field("i10", "ISBN-10", "isbn10"),
+      text_field("l", "LCCN", "lccn"),
+      text_field("c", "Listed cost (optional, pre-tax)", "cost", { placeholder: "$12.00" }),
       el("div", {},
-        el("label", { for: `i13-${index}` }, "ISBN-13"),
-        el("input", {
-          id: `i13-${index}`,
-          type: "text",
-          value: book.isbn13 ?? "",
-          oninput: (e) => update("isbn13", e.target.value),
-        }),
-      ),
-      el("div", {},
-        el("label", { for: `i10-${index}` }, "ISBN-10"),
-        el("input", {
-          id: `i10-${index}`,
-          type: "text",
-          value: book.isbn10 ?? "",
-          oninput: (e) => update("isbn10", e.target.value),
-        }),
+        el("span", { class: "field-label" }, "Provenance (optional)"),
+        el("div", { class: "radio-row provenance-row" },
+          provenance_controls(id("p"), book.provenance, (value) => {
+            book.provenance = value;
+            refresh_book_card(book, ctx);
+            ctx.on_change({ skip_book_render: true });
+          }),
+        ),
       ),
       el("div", { class: "full" },
-        el("label", { for: `d-${index}` },
+        el("label", { for: id("d") },
           "Disambiguation (used as the txn reference if set)",
         ),
         el("input", {
-          id: `d-${index}`,
+          id: id("d"),
           type: "text",
-          placeholder: book.suggested_disambiguation
-            ? `Suggested: ${book.suggested_disambiguation}`
+          placeholder: flags.suggested_disambiguation
+            ? `Suggested: ${flags.suggested_disambiguation}`
             : "(leave blank unless title collides)",
           value: book.disambiguation ?? "",
           oninput: (e) => update("disambiguation", e.target.value),
         }),
-        book.suggested_disambiguation && !book.disambiguation
+        flags.suggested_disambiguation && !book.disambiguation
           ? el("button", {
               class: "secondary",
               type: "button",
               style: "margin-top: 0.35rem;",
               onclick: () => {
-                book.disambiguation = book.suggested_disambiguation;
-                on_change();
+                book.disambiguation = flags.suggested_disambiguation;
+                refresh_book_card(book, ctx);
+                ctx.on_change({ skip_book_render: true });
               },
             }, `Use suggested`)
           : null,
       ),
-      el("div", {},
-        el("label", { for: `c-${index}` }, "Listed cost (optional, pre-tax)"),
-        el("input", {
-          id: `c-${index}`,
-          type: "text",
-          placeholder: "$12.00",
-          value: book.cost ?? "",
-          oninput: (e) => update("cost", e.target.value),
-        }),
-      ),
-      el("div", {},
-        el("span", { class: "field-label" }, "Provenance (optional)"),
-        el("div", { class: "radio-row provenance-row" },
-          ...PROVENANCES.map((value) =>
-            el("label", { class: "inline" },
-              el("input", {
-                type: "radio",
-                name: `p-${index}`,
-                value,
-                checked: book.provenance === value,
-                onchange: () => {
-                  book.provenance = value;
-                  on_change();
-                },
-              }),
-              value,
-            ),
-          ),
-          book.provenance
-            ? el("button", {
-                class: "clear",
-                type: "button",
-                title: "Clear provenance",
-                "aria-label": "Clear provenance",
-                onclick: () => {
-                  book.provenance = "";
-                  on_change();
-                },
-              }, "✕")
-            : null,
-        ),
-      ),
       el("div", { class: "full" },
-        el("label", { for: `n-${index}` }, "Note (optional)"),
+        el("label", { for: id("n") }, "Note (optional, goes in books.json)"),
         el("textarea", {
-          id: `n-${index}`,
+          id: id("n"),
           rows: 2,
           oninput: (e) => update("note", e.target.value),
         }, book.note ?? ""),
       ),
     ),
   );
+  return card;
 };
 
 
@@ -594,9 +660,7 @@ const fmt_txn = (txn) => {
 };
 
 const render_outputs = (state) => {
-  const books_json = state.books
-    .filter((b) => !b.error && b.title)
-    .map(book_record_to_json);
+  const books_json = state.books.filter(is_ready).map(book_record_to_json);
 
   // Render books as a comma-separated list of objects (suitable for pasting
   // inside an existing array). Each item gets indented two spaces.
@@ -607,9 +671,9 @@ const render_outputs = (state) => {
     : "";
   $("#out-books").value = books_text;
 
-  const txn_text = state.books.some((b) => !b.error)
-    ? fmt_txn(txn_to_json(state)).split("\n").map((l) => "  " + l).join("\n") + ","
-    : "";
+  // Always shown, so the transaction can be filled in before any books.
+  const txn_text =
+    fmt_txn(txn_to_json(state)).split("\n").map((l) => "  " + l).join("\n") + ",";
   $("#out-txn").value = txn_text;
 
   const type_uses_location = ["purchased", "ordered", "found"].includes(state.txn.type);
@@ -655,9 +719,11 @@ const main = async () => {
   // --- Render functions tied to state
 
   const rerender = (opts = {}) => {
-    if (!opts.skip_book_render) render_books(state, rerender);
+    if (!opts.skip_book_render) render_books(ctx);
     render_outputs(state);
   };
+  // What the card renderers need: state, the catalog index, and a callback.
+  const ctx = { state, existing_index, on_change: rerender };
 
   // --- Type radio buttons
 
@@ -725,52 +791,103 @@ const main = async () => {
     if (!picker.contains(e.target)) picker.classList.remove("open");
   });
 
-  // --- Lookup button
+  // --- Add book box
 
-  const lookup_btn = $("#lookup-btn");
-  const lookup_status = $("#lookup-status");
-  const isbn_input = $("#isbn-input");
+  const add_value = $("#add-value");
+  const add_cost = $("#add-cost");
+  const add_status = $("#add-status");
+  const ADD_HELP = add_status.textContent;
+  // Provenance stays picked across adds (a used-bookstore trip is all used).
+  let add_provenance = "";
 
-  const run_lookup = async () => {
-    const isbns = parse_isbns(isbn_input.value);
-    if (!isbns.length) {
-      lookup_status.textContent = "No valid ISBNs found in input.";
-      lookup_status.classList.add("error");
-      return;
-    }
-    lookup_status.classList.remove("error");
-    lookup_btn.disabled = true;
-    lookup_btn.textContent = "Looking up…";
-    lookup_status.textContent = `Looking up ${isbns.length} ISBN${isbns.length === 1 ? "" : "s"}…`;
-
-    const key = key_input.value.trim();
-    const results = await Promise.all(
-      isbns.map((isbn) =>
-        lookup_with_fallback(isbn, key).then((r) => ({
-          query: isbn,
-          ...r,
-        })),
-      ),
+  const render_add_provenance = () => {
+    $("#add-provenance").replaceChildren(
+      ...provenance_controls("add-provenance", add_provenance, (value) => {
+        add_provenance = value;
+        render_add_provenance();
+      }).filter(Boolean),
     );
+  };
+  render_add_provenance();
 
-    // Append results to existing state (so multiple batches work).
-    for (const r of results) {
-      const record = record_from_lookup(r.query, r, existing_index);
-      record.source = r.source;
-      state.books.push(record);
-    }
-
-    isbn_input.value = "";
-    lookup_btn.disabled = false;
-    lookup_btn.textContent = "Look up";
-    const found = results.filter((r) => !r.not_found).length;
-    lookup_status.textContent = `Added ${found} of ${results.length}.`;
-    rerender();
+  const show_add_status = (text, is_error = false) => {
+    add_status.textContent = text;
+    add_status.classList.toggle("error", is_error);
   };
 
-  lookup_btn.addEventListener("click", run_lookup);
-  isbn_input.addEventListener("keydown", (e) => {
-    if ((e.metaKey || e.ctrlKey) && e.key === "Enter") run_lookup();
+  // Exactly one ISBN in the field (spaces and hyphens allowed), else null.
+  const read_isbn = () => {
+    const isbns = parse_isbns(add_value.value.replace(/[\s-]/g, ""));
+    return isbns.length === 1 ? isbns[0] : null;
+  };
+
+  // Push a new record built from the Add box, then reset the box (keeping
+  // provenance) for the next book.
+  const add_record = (fields) => {
+    const record = new_record({
+      ...fields,
+      cost: add_cost.value.trim(),
+      provenance: add_provenance,
+    });
+    state.books.push(record);
+    add_value.value = "";
+    add_cost.value = "";
+    show_add_status(ADD_HELP);
+    add_value.focus();
+    rerender();
+    return record;
+  };
+
+  // Run a lookup for a pending record and redraw just its card.
+  const finish_lookup = async (record, lookup_promise) => {
+    apply_lookup(record, await lookup_promise);
+    if (!state.books.includes(record)) return; // removed while loading
+    refresh_book_card(record, ctx);
+    render_outputs(state);
+  };
+
+  const add_by_isbn = () => {
+    const isbn = read_isbn();
+    if (!isbn) {
+      show_add_status("Not a valid ISBN — enter one ISBN-10 or ISBN-13.", true);
+      return;
+    }
+    const record = add_record({
+      added_by: "isbn",
+      query: isbn,
+      ...backfill_isbns({}, isbn),
+      pending: true,
+    });
+    finish_lookup(record, lookup_with_fallback(isbn, key_input.value.trim()));
+  };
+
+  const add_by_lccn = () => {
+    const lccn = normalize_lccn(add_value.value);
+    if (!lccn) {
+      show_add_status("Not a valid LCCN (e.g. 76-77762 or 2001012345).", true);
+      return;
+    }
+    const record = add_record({ added_by: "lccn", query: lccn, lccn, pending: true });
+    finish_lookup(record, lookup_lccn(lccn));
+  };
+
+  const add_by_title = () => {
+    const title = add_value.value.trim();
+    if (!title) {
+      show_add_status("Enter a title first.", true);
+      return;
+    }
+    add_record({ added_by: "title", query: title, title });
+  };
+
+  $("#add-isbn").addEventListener("click", add_by_isbn);
+  $("#add-lccn").addEventListener("click", add_by_lccn);
+  $("#add-title").addEventListener("click", add_by_title);
+  add_value.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    if (read_isbn()) add_by_isbn();
+    else show_add_status("Enter only adds by ISBN — use Add by LCCN or Add by Title.", true);
   });
 
   // --- Copy buttons

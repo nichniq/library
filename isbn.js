@@ -38,3 +38,19 @@ export const isbn13_to_10 = (isbn13) => {
   const check = remainder === 10 ? "X" : String(remainder);
   return core + check;
 };
+
+// LCCN → the normalized form the Library of Congress uses (and books.json
+// stores): "76-77762" → "76077762", "2001-12345" → "2001012345",
+// " sn 85-1234 /r86" → "sn85001234". Returns null if it doesn't look like an
+// LCCN. Rule: lowercase, drop spaces and anything from "/" on; if there's a
+// hyphen, zero-pad the part after it to 6 digits.
+export const normalize_lccn = (raw) => {
+  let s = (raw ?? "").toLowerCase().replace(/\s+/g, "").split("/")[0];
+  const hyphen = s.indexOf("-");
+  if (hyphen !== -1) {
+    const serial = s.slice(hyphen + 1).replace(/-/g, "");
+    if (!/^\d{1,6}$/.test(serial)) return null;
+    s = s.slice(0, hyphen) + serial.padStart(6, "0");
+  }
+  return /^[a-z]{0,3}\d{8,10}$/.test(s) ? s : null;
+};

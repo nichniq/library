@@ -231,17 +231,16 @@
       border-color: var(--success);
     }
 
-    /* ---- ISBN input area ---- */
+    /* ---- Add book box ---- */
 
-    .input-row {
+    fieldset.add-book { margin-bottom: 1rem; }
+
+    .add-buttons {
       display: flex;
       gap: 0.75rem;
-      align-items: flex-end;
       flex-wrap: wrap;
+      margin-top: 1rem;
     }
-
-    .input-row > textarea { flex: 1 1 20rem; }
-    .input-row > button { flex: 0 0 auto; }
 
     /* ---- API key advanced disclosure ---- */
 
@@ -307,6 +306,18 @@
       border-left-color: var(--error);
       background: var(--paper-warm);
     }
+
+    /* Lookup still running */
+    li.card.pending { border-left-color: var(--rule); opacity: 0.7; }
+    li.card.pending > .pending-msg {
+      font-style: italic;
+      color: var(--ink-faint);
+      margin: 0.25rem 0 0;
+    }
+
+    /* Lookup found nothing: needs a title typed in */
+    li.card.not-found { border-left-color: var(--error); }
+    .disambig-hint.warn { color: var(--error); }
 
     li.card > header {
       display: flex;
@@ -533,25 +544,17 @@
 <body>
   <header>
     <h1>New Entry</h1>
-    <p>Look up ISBNs and assemble a transaction. Copy the JSON into your data files.</p>
+    <p>Fill in the transaction, add its books one at a time, and copy the JSON into your data files.</p>
     <nav>
       <a href="./index.html">← Back to catalog</a>
     </nav>
   </header>
 
-  <!-- ============ ISBN INPUT ============ -->
-  <section>
-    <h2>1. ISBNs</h2>
-    <label for="isbn-input">Comma, space, or line-separated. ISBN-10 or ISBN-13.</label>
-    <div class="input-row">
-      <textarea id="isbn-input" rows="3" placeholder="9780374533557
-0143039431
-978-0-06-093546-7"></textarea>
-      <button id="lookup-btn" type="button">Look up</button>
-    </div>
-
+  <!-- ============ API KEY ============ -->
+  <section id="api-section">
+    <h2>0. Google Books API key</h2>
     <details class="advanced" id="advanced">
-      <summary>API key (optional, raises Google Books quota)</summary>
+      <summary>Optional — raises the Google Books quota</summary>
       <div class="body">
         <label for="api-key">Google Books API key</label>
         <input id="api-key" type="password" autocomplete="off"
@@ -564,20 +567,11 @@
         </p>
       </div>
     </details>
-
-    <p class="status" id="lookup-status"></p>
-  </section>
-
-  <!-- ============ RESULTS ============ -->
-  <section id="results-section" hidden>
-    <h2>2. Books</h2>
-    <p class="status">Edit fields as needed. Books are matched against your existing catalog by ISBN and title — duplicates and collisions are flagged.</p>
-    <ol class="results" id="results"></ol>
   </section>
 
   <!-- ============ TRANSACTION ============ -->
-  <section id="txn-section" hidden>
-    <h2>3. Transaction</h2>
+  <section id="txn-section">
+    <h2>1. Transaction</h2>
     <fieldset>
       <legend>Acquisition</legend>
       <div class="form-grid">
@@ -658,9 +652,42 @@
     </fieldset>
   </section>
 
+  <!-- ============ BOOKS ============ -->
+  <section id="books-section">
+    <h2>2. Books</h2>
+    <fieldset class="add-book">
+      <legend>Add book</legend>
+      <div class="form-grid">
+        <div class="full">
+          <label for="add-value">ISBN, LCCN, or title</label>
+          <input id="add-value" type="text" autocomplete="off"
+                 placeholder="9780374533557 · 76-77762 · The Zen of Seeing" />
+        </div>
+        <div>
+          <label for="add-cost">Listed cost (optional, pre-tax)</label>
+          <input id="add-cost" type="text" placeholder="$12.00" />
+        </div>
+        <div>
+          <span class="field-label">Provenance (optional)</span>
+          <div class="radio-row provenance-row" id="add-provenance">
+            <!-- populated by JS -->
+          </div>
+        </div>
+      </div>
+      <div class="add-buttons">
+        <button type="button" id="add-isbn">Add by ISBN</button>
+        <button type="button" id="add-lccn">Add by LCCN</button>
+        <button type="button" id="add-title">Add by Title</button>
+      </div>
+      <p class="status" id="add-status">Enter adds by ISBN. ISBN and LCCN are looked up; a title is added as typed.</p>
+    </fieldset>
+    <p class="status">Newest first. Edit fields as needed. Books are matched against your existing catalog by ISBN, LCCN and title; duplicates and collisions are flagged.</p>
+    <ol class="results" id="results"></ol>
+  </section>
+
   <!-- ============ OUTPUT ============ -->
-  <section id="output-section" hidden>
-    <h2>4. JSON to append</h2>
+  <section id="output-section">
+    <h2>3. JSON to append</h2>
     <p class="status">These update live. Click copy and paste into the right file.</p>
 
     <div class="outputs">
