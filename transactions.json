@@ -35,10 +35,27 @@
     "location": "eastons",
     "date": "November 20, 2026",
     "books": [
-
+      { "title": "The Annotated Classic Fairy Tales", "cost": "$20", "provenance": "used" },
+      { "title": "Shelters, Shacks, and Shanties", "cost": "$9.95", "provenance": "used" },
+      { "title": "Swallowing the Golden Stone", "cost": "$6.95", "provenance": "used" },
+      { "title": "Anno's Journey", "cost": "$3.95", "provenance": "used" },
+      { "title": "What Do You Do With a Problem?", "cost": "$6.95", "provenance": "used" },
+      { "title": "What Do You Do With an Idea?", "cost": "$6.95", "provenance": "used" },
+      { "title": "The Storyteller", "cost": "$6.95", "provenance": "used" },
+      { "title": "Mill", "cost": "$9.95", "provenance": "used" },
+      { "title": "Anno's Math Games II", "cost": "$6.95", "provenance": "used" },
+      { "title": "The Annotated Alice", "cost": "$6.95", "provenance": "used" },
+      { "title": "Anno's Italy", "cost": "$15.95", "provenance": "used" },
+      { "title": "Little Folks of Other Lands", "cost": "$20", "provenance": "used" },
+      { "title": "My Folks Claimed the Plains", "cost": "$6.95", "provenance": "used" },
+      { "title": "The Farmers in the Well", "cost": "$3.95", "provenance": "used" },
+      { "title": "I Am Always I", "cost": "$8.95", "provenance": "used" },
+      { "title": "The Hat", "cost": "$3.95", "provenance": "used" },
+      { "title": "This is San Francisco", "cost": "$9.95", "provenance": "used" },
+      { "title": "The Provensen Book of Fairy Tales", "cost": "$9.95", "provenance": "used" }
     ],
     "cost": "$190.56",
-    "note": "Gave one book, 'The Conquest of Fire,' to Jenny's dad since it was so thematic to the kiln firing that I was traveling for"
+    "note": "Cost includes The Conquest of Fire ($9.95) which I gifted to Jenny's dad (as it was thematic to the kiln firing that I was traveling for)"
   },
   {
     "type": "purchased",
