@@ -62,9 +62,11 @@
     "location": "brused_books",
     "date": "November 18, 2026",
     "books": [
-
+      { "title": "Poisonous Dwellers of the Desert", "cost": "$4", "provenance": "used" },
+      { "title": "The Channeled Scablands of Eastern Washington", "cost": "$3", "provenance": "used" }
     ],
-    "cost": "$7.56"
+    "cost": "$7.56",
+    "note": "Saw Poisonous Dwellers and came back the next week to buy it"
   },
   {
     "type": "purchased",
@@ -102,9 +104,9 @@
     "giver": "Katie Kendrick",
     "date": "November 4, 2026",
     "books": [
-
+      { "title": "A Love Story", "note": "Lists ISBN 9780557861088 but I couldn't verify online" }
     ],
-    "note": "Katie from MSoP gave me her book of poetry with a super sweet inscription"
+    "note": "Katie from MSoP gave me her book of poetry with a sweet inscription"
   },
   {
     "type": "purchased",
