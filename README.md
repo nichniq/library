@@ -36,9 +36,10 @@ catalog page. No build step, no `/data` directory.
   `location`, `cost`, `note`, `giver`, `receiver`. Each `books[]` entry is
   an object: `{ "title": "…" }`, or `{ "disambiguation": "…" }` for a book
   whose title is shared. An entry may also carry its own `cost` (the listed
-  price, before tax; the transaction's `cost` is the total paid) and `note`
-  (about that book rather than the whole transaction). Per-book cost and
-  note are recorded but not yet displayed.
+  price, before tax; the transaction's `cost` is the total paid), a
+  `provenance` (`"new"` or `"used"`), and a `note` (about that book rather
+  than the whole transaction). These per-book fields are recorded but not
+  yet displayed.
 - **`locations.json`** — array of places. Each has an `id` (the join key),
   `name`, optional `address`, `type`, `note`.
 

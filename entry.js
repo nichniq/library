@@ -164,6 +164,9 @@ const TXN_TYPES = [
   ["stolen", "Stolen"],
 ];
 
+// Values for a book entry's `provenance` in a transaction.
+const PROVENANCES = ["new", "used"];
+
 const new_state = () => ({
   books: [],
   txn: {
@@ -214,6 +217,7 @@ const record_from_lookup = (query, lookup, existing_index) => {
     disambiguation: "",
     note: "",
     cost: "",
+    provenance: "",
     // Flags
     duplicate_isbn: !!existing_by_isbn,
     title_collision: same_title.length > 0,
@@ -242,6 +246,7 @@ const book_reference = (record) => {
     ? { disambiguation: record.disambiguation }
     : { title: record.title };
   if (record.cost) out.cost = record.cost;
+  if (record.provenance) out.provenance = record.provenance;
   return out;
 };
 
@@ -442,6 +447,38 @@ const render_book_card = (book, index, state, on_change) => {
           value: book.cost ?? "",
           oninput: (e) => update("cost", e.target.value),
         }),
+      ),
+      el("div", {},
+        el("span", { class: "field-label" }, "Provenance (optional)"),
+        el("div", { class: "radio-row provenance-row" },
+          ...PROVENANCES.map((value) =>
+            el("label", { class: "inline" },
+              el("input", {
+                type: "radio",
+                name: `p-${index}`,
+                value,
+                checked: book.provenance === value,
+                onchange: () => {
+                  book.provenance = value;
+                  on_change();
+                },
+              }),
+              value,
+            ),
+          ),
+          book.provenance
+            ? el("button", {
+                class: "clear",
+                type: "button",
+                title: "Clear provenance",
+                "aria-label": "Clear provenance",
+                onclick: () => {
+                  book.provenance = "";
+                  on_change();
+                },
+              }, "✕")
+            : null,
+        ),
       ),
       el("div", { class: "full" },
         el("label", { for: `n-${index}` }, "Note (optional)"),

@@ -4,9 +4,11 @@
     "location": "green_apple",
     "date": "December 6, 2026",
     "books": [
-
+      { "title": "Kura", "price": "$100", "provenance": "used" },
+      { "title": "Beautiful Bugs", "price": "$19.99", "provenance": "new" }
     ],
-    "cost": "$134.13"
+    "cost": "$134.13",
+    "note": "Cost included a $3.49 book gifted to Orson"
   },
   {
     "type": "purchased",
