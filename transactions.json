@@ -81,14 +81,22 @@
   {
     "type": "purchased",
     "location": "powells",
-    "date": "November 14, 2026",
+    "date": "November 13, 2026",
     "books": [
-
+      { "title": "The Walker's Guide to Outdoor Clues and Signs", "cost": "$10.98", "provenance": "new" },
+      { "title": "Petra", "cost": "$34", "provenance": "used" },
+      { "title": "Archaeology and Landscape in the Mongolian Altai", "cost": "$80", "provenance": "used" },
+      { "title": "The Art and Craft of Stonescaping", "cost": "$11.95", "provenance": "used" },
+      { "title": "Patagonia", "cost": "$12.95", "provenance": "used" },
+      { "title": "Imazighen", "cost": "$15.95", "provenance": "used" },
+      { "title": "Labyrinths", "cost": "$9.95", "provenance": "used" },
+      { "title": "Sundials", "cost": "$19.95", "provenance": "used" },
+      { "title": "Vegetable Literacy", "cost": "$28", "provenance": "used" },
+      { "title": "The Art of Fermentation", "cost": "$28", "provenance": "used" }
     ],
     "cost": "$276.72",
-    "note": "Bought some books for Arty, Henry, and Charles for Henry's bday and one for myself about Chilean painting. Decided to return it so came back solo and ended up with these"
+    "note": "I had bought some books for Arty, Henry, and Charles for Henry's bday early that day and one for myself about Chilean painting. I decided to return it so I came back solo and ended up with these. Purchase also included a new copy of Always Coming Home ($24.99) which I gifted to Joe Astorino for his bday"
   },
-
   {
     "type": "gifted",
     "giver": "Katie Kendrick",
