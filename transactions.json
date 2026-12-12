@@ -195,7 +195,7 @@
     "date": "September 16, 2026",
     "books": [
       { "title": "Charles Matton" },
-      { "title": "Ohterworldly" }
+      { "title": "Otherworldly" }
     ],
     "cost": "$40.64",
     "note": "From AbeBooks: Charles Matton ($18) and Otherwoldly ($6.98). Was doing research on diorama and found Matton's name"
@@ -334,7 +334,7 @@
     "location": "online",
     "date": "July 25, 2026",
     "books": [
-      { "title": "The Last Unicorn" }
+      { "title": "The Last Unicorn", "provenance": "new" }
     ],
     "cost": "$146.08",
     "note": "$110 from Folio Society website + $25 shipping + $11.08 tax"

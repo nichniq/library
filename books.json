@@ -1,5 +1,102 @@
 [
   {
+    "title": "The Farmers in the Well",
+    "isbn10": "0915361167",
+    "isbn13": "9780915361168"
+  },
+  {
+    "title": "The Provensen Book of Fairy Tales",
+    "isbn10": "0394821211",
+    "isbn13": "9780394821214"
+  },
+  {
+    "title": "This is San Francisco",
+    "note": "First published 1962, reprinted 1964"
+  },
+  {
+    "title": "The Hat",
+    "isbn10": "0590120573",
+    "isbn13": "9780590120579"
+  },
+  {
+    "title": "I Am Always I",
+    "isbn10": "1915635136",
+    "isbn13": "9781915635136"
+  },
+  {
+    "title": "My Folks Claimed the Plains",
+    "note": "Copyright Stauffer Communications, Inc. 1978"
+  },
+  {
+    "title": "Little Folks of Other Lands",
+    "note": "Deluxe Edition. Copyright 1929 and 1943 by Platt & Munk Co, Inc"
+  },
+  {
+    "title": "Anno's Italy",
+    "isbn10": "0529055597",
+    "isbn13": "9780529055590"
+  },
+  {
+    "title": "The Annotated Alice",
+    "subtitle": "Alice's Adventures in Wonderland & Through the Looking Glass",
+    "lccn": "60007341"
+  },
+  {
+    "title": "Anno's Math Games II",
+    "isbn10": "0399216154",
+    "isbn13": "9780399216152"
+  },
+  {
+    "title": "Mill",
+    "isbn10": "0395348307",
+    "isbn13": "9780395348307"
+  },
+  {
+    "title": "The Storyteller",
+    "isbn10": "1481435183",
+    "isbn13": "9781481435185"
+  },
+  {
+    "title": "What Do You Do With an Idea?",
+    "isbn10": "1938298071",
+    "isbn13": "9781938298073"
+  },
+  {
+    "title": "What Do You Do With a Problem?",
+    "isbn10": "1943200009",
+    "isbn13": "9781943200009"
+  },
+  {
+    "title": "Anno's Journey",
+    "isbn10": "0399209522",
+    "isbn13": "9780399209529"
+  },
+  {
+    "title": "Swallowing the Golden Stone",
+    "subtitle": "Stories and Essays",
+    "isbn10": "0806637102",
+    "isbn13": "9780806637105"
+  },
+  {
+    "title": "Shelters, Shacks, and Shanties",
+    "isbn10": "1894572009",
+    "isbn13": "9781894572002"
+  },
+  {
+    "title": "The Annotated Classic Fairy Tales",
+    "isbn10": "0393051633",
+    "isbn13": "9780393051636"
+  },
+  {
+    "title": "A Love Story",
+    "isbn13": "9780557861088",
+    "note": "Lists ISBN but I couldn't verify online"
+  },
+  {
+    "title": "The Last Unicorn",
+    "note": "Comes in slipcase. TODO: Add ISBN"
+  },
+  {
     "title": "Poisonous Dwellers of the Desert",
     "isbn10": "0911408444",
     "isbn13": "9780911408447"
