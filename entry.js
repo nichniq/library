@@ -539,6 +539,23 @@ const render_txn_type_fields = (state) => {
 
 const fmt_json = (value) => JSON.stringify(value, null, 2);
 
+// One-line object, e.g. `{ "title": "Gem", "cost": "$8.00" }`, matching how
+// book entries are written in transactions.json.
+const fmt_inline = (obj) =>
+  "{ " + Object.entries(obj)
+    .map(([k, v]) => `${JSON.stringify(k)}: ${JSON.stringify(v)}`)
+    .join(", ") + " }";
+
+// Pretty-print a transaction, but keep each `books[]` entry on one line.
+const fmt_txn = (txn) => {
+  const placeholder = (i) => `__book_${i}__`;
+  const text = fmt_json({ ...txn, books: txn.books.map((_, i) => placeholder(i)) });
+  return txn.books.reduce(
+    (out, book, i) => out.replace(JSON.stringify(placeholder(i)), fmt_inline(book)),
+    text,
+  );
+};
+
 const render_outputs = (state) => {
   const books_json = state.books
     .filter((b) => !b.error && b.title)
@@ -554,7 +571,7 @@ const render_outputs = (state) => {
   $("#out-books").value = books_text;
 
   const txn_text = state.books.some((b) => !b.error)
-    ? fmt_json(txn_to_json(state)).split("\n").map((l) => "  " + l).join("\n") + ","
+    ? fmt_txn(txn_to_json(state)).split("\n").map((l) => "  " + l).join("\n") + ","
     : "";
   $("#out-txn").value = txn_text;
 
