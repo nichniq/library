@@ -15,9 +15,20 @@
     "location": "eastons",
     "date": "November 22, 2026",
     "books": [
-
+      { "title": "Wild Beauty", "cost": "$34.95", "provenance": "used" },
+      { "title": "The Art of H. Leung and Thomas Leung", "cost": "$50", "provenance": "used" },
+      { "title": "The History of World Sculpture", "cost": "$12.95", "provenance": "used" },
+      { "title": "The World Atlas of Architecture", "cost": "$40", "provenance": "used" },
+      { "title": "The Art of Tom Lovell", "cost": "$25", "provenance": "used" },
+      { "title": "Look at the Sky and Tell the Weather", "cost": "$9.95", "provenance": "used" },
+      { "title": "Folktales of the Amur", "cost": "$25", "provenance": "used" },
+      { "disambiguation": "Sacred Places: British Columbia's Early Churches", "cost": "$15", "provenance": "used" },
+      { "title": "Ladakhi Kitchen", "cost": "$30", "provenance": "used" },
+      { "title": "North Russian Architecture", "cost": "$15.95", "provenance": "used" },
+      { "title": "Easter Island, Earth Island", "cost": "$9.95", "provenance": "used" }
     ],
-    "cost": "$248.54"
+    "cost": "$248.54",
+    "note": "Cashier gave me a 15% discount"
   },
   {
     "type": "purchased",
@@ -642,7 +653,7 @@
       { "title": "The Fortune Tellers" },
       { "title": "Jose Maria Velasco" },
       { "title": "The Chicago World's Fair of 1893" },
-      { "title": "Sacred Places" },
+      { "disambiguation": "Sacred Places (9780312035136)" },
       { "title": "Symbolorum" },
       { "title": "Urban Forager" },
       { "title": "Urban Forager" },

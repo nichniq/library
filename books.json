@@ -1,5 +1,62 @@
 [
   {
+    "title": "Wild Beauty",
+    "subtitle": "Photographs of the Columbia River Gorge, 1867–1957",
+    "isbn10": "087071418X",
+    "isbn13": "9780870714184"
+  },
+  {
+    "title": "The Art of H. Leung and Thomas Leung",
+    "isbn10": "096496290X",
+    "isbn13": "9780964962903",
+    "note": "Signed by author for Sandy"
+  },
+  {
+    "title": "The History of World Sculpture",
+    "lccn": "68012363"
+  },
+  {
+    "title": "The World Atlas of Architecture",
+    "isbn10": "0517668750",
+    "isbn13": "9780517668757"
+  },
+  {
+    "title": "The Art of Tom Lovell",
+    "subtitle": "An Invitation to History",
+    "isbn10": "0688126456",
+    "isbn13": "9780688126452"
+  },
+  {
+    "title": "Look at the Sky and Tell the Weather",
+    "isbn10": "0486433854",
+    "isbn13": "9780486433851"
+  },
+  {
+    "title": "Folktales of the Amur",
+    "subtitle": "Stories from the Russian Far East",
+    "isbn10": "0810909138",
+    "isbn13": "9780810909137"
+  },
+  {
+    "title": "Sacred Places",
+    "subtitle": "British Columbia's Early Churches",
+    "isbn10": "0888942850",
+    "isbn13": "9780888942852",
+    "disambiguation": "Sacred Places: British Columbia's Early Churches"
+  },
+  {
+    "title": "Ladakhi Kitchen",
+    "subtitle": "Traditional and Modern Recipes from Ladakh"
+  },
+  {
+    "title": "North Russian Architecture"
+  },
+  {
+    "title": "Easter Island, Earth Island",
+    "isbn10": "0500050651",
+    "lccn": "91067308"
+  },
+  {
     "title": "Beautiful Bugs",
     "subtitle": "Nature Pop-ups",
     "isbn10": "1664351981",
@@ -1267,7 +1324,8 @@
   {
     "title": "Sacred Places",
     "isbn10": "0312035136",
-    "isbn13": "9780312035136"
+    "isbn13": "9780312035136",
+    "disambiguation": "Sacred Places (9780312035136)"
   },
   {
     "title": "Symbolorum",
