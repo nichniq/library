@@ -1,6 +1,17 @@
 [
   {
     "type": "purchased",
+    "location": "brused_books",
+    "date": "December 11, 2026",
+    "books": [
+      { "title": "Across the Savannah", "cost": "$6", "provenance": "used" },
+      { "title": "Hot Pursuit", "cost": "$3", "provenance": "used" },
+      { "title": "Alice's Adventures in Wonderland", "cost": "$12", "provenance": "used" }
+    ],
+    "cost": "$22.72"
+  },
+  {
+    "type": "purchased",
     "location": "green_apple",
     "date": "December 6, 2026",
     "books": [
